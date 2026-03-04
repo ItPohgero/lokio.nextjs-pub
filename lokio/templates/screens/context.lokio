@@ -1,0 +1,27 @@
+"use client";
+
+import { createContext, useContext } from "react";
+
+/**
+ * Mapping Context
+ *
+ * @description
+ * Context provider for <% name %> screen
+ */
+type ContextType = ReturnType<typeof import("./hooks/useMain").useMain>;
+
+export const ContextDataType = createContext<ContextType | undefined>(
+	undefined,
+);
+
+/**
+ * Hook to access Mapping context
+ * @throws Error if used outside of ContextDataType.Provider
+ */
+export const useContextState = () => {
+	const ctx = useContext(ContextDataType);
+	if (!ctx) {
+		throw new Error("useContextState must be used within ContextDataType.Provider");
+	}
+	return ctx;
+};
