@@ -1,0 +1,73 @@
+'use client';
+
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  <%= camelCase(func) %><%= pascalCase(name) %>Schema,
+  type <%= pascalCase(func) %><%= pascalCase(name) %>Values,
+} from './<%= camelCase(func) %><%= pascalCase(name) %>.schema';
+
+interface <%= pascalCase(func) %><%= pascalCase(name) %>FormProps {
+  onSubmit: (values: <%= pascalCase(func) %><%= pascalCase(name) %>Values) => Promise<void> | void;
+  defaultValues?: Partial<<%= pascalCase(func) %><%= pascalCase(name) %>Values>;
+  isLoading?: boolean;
+}
+
+export function <%= pascalCase(func) %><%= pascalCase(name) %>Form({
+  onSubmit,
+  defaultValues,
+  isLoading = false,
+}: <%= pascalCase(func) %><%= pascalCase(name) %>FormProps) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<<%= pascalCase(func) %><%= pascalCase(name) %>Values>({
+    resolver: zodResolver(<%= camelCase(func) %><%= pascalCase(name) %>Schema),
+    defaultValues,
+  });
+
+  const disabled = isLoading || isSubmitting;
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      {/* name */}
+      <div className="space-y-1">
+        <label htmlFor="name" className="text-sm font-medium">
+          Name
+        </label>
+        <input
+          id="name"
+          type="text"
+          disabled={disabled}
+          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+          {...register('name')}
+        />
+        {errors.name && (
+          <p className="text-xs text-destructive">{errors.name.message}</p>
+        )}
+      </div>
+
+      {/* TODO: add more fields */}
+
+      <div className="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          onClick={() => reset()}
+          disabled={disabled}
+          className="px-4 py-2 text-sm border rounded-md hover:bg-muted disabled:opacity-50"
+        >
+          Reset
+        </button>
+        <button
+          type="submit"
+          disabled={disabled}
+          className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90 disabled:opacity-50"
+        >
+          {isSubmitting ? 'Saving…' : '<%= titleCase(func) %>'}
+        </button>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,76 @@
+import { create } from 'zustand';
+import { devtools } from 'zustand/middleware';
+import { immer } from 'zustand/middleware/immer';
+
+interface <%= pascalCase(name) %>Item {
+  id: string;
+  // TODO: define item shape
+}
+
+interface <%= pascalCase(name) %>State {
+  items: <%= pascalCase(name) %>Item[];
+  selected: <%= pascalCase(name) %>Item | null;
+  loading: boolean;
+  error: string | null;
+}
+
+interface <%= pascalCase(name) %>Actions {
+  setItems: (items: <%= pascalCase(name) %>Item[]) => void;
+  addItem: (item: <%= pascalCase(name) %>Item) => void;
+  updateItem: (id: string, patch: Partial<<%= pascalCase(name) %>Item>) => void;
+  removeItem: (id: string) => void;
+  setSelected: (item: <%= pascalCase(name) %>Item | null) => void;
+  setLoading: (loading: boolean) => void;
+  setError: (error: string | null) => void;
+  reset: () => void;
+}
+
+const initialState: <%= pascalCase(name) %>State = {
+  items: [],
+  selected: null,
+  loading: false,
+  error: null,
+};
+
+export const use<%= pascalCase(name) %>Store = create<<%= pascalCase(name) %>State & <%= pascalCase(name) %>Actions>()(
+  devtools(
+    immer((set) => ({
+      ...initialState,
+
+      setItems: (items) =>
+        set((s) => { s.items = items; }, false, '<%= camelCase(name) %>/setItems'),
+
+      addItem: (item) =>
+        set((s) => { s.items.push(item); }, false, '<%= camelCase(name) %>/addItem'),
+
+      updateItem: (id, patch) =>
+        set(
+          (s) => {
+            const i = s.items.findIndex((x) => x.id === id);
+            if (i !== -1) Object.assign(s.items[i], patch);
+          },
+          false,
+          '<%= camelCase(name) %>/updateItem',
+        ),
+
+      removeItem: (id) =>
+        set(
+          (s) => { s.items = s.items.filter((x) => x.id !== id); },
+          false,
+          '<%= camelCase(name) %>/removeItem',
+        ),
+
+      setSelected: (item) =>
+        set((s) => { s.selected = item; }, false, '<%= camelCase(name) %>/setSelected'),
+
+      setLoading: (loading) =>
+        set((s) => { s.loading = loading; }, false, '<%= camelCase(name) %>/setLoading'),
+
+      setError: (error) =>
+        set((s) => { s.error = error; }, false, '<%= camelCase(name) %>/setError'),
+
+      reset: () => set(initialState, false, '<%= camelCase(name) %>/reset'),
+    })),
+    { name: '<%= pascalCase(name) %>Store' },
+  ),
+);

@@ -1,0 +1,33 @@
+// ============================================================
+// <%= titleCase(name) %> Types — Feature: <%= titleCase(feature) %>
+// ============================================================
+
+export interface <%= pascalCase(name) %> {
+  id: string;
+  // TODO: add fields
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Paginated<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export type <%= pascalCase(name) %>List = Paginated<<%= pascalCase(name) %>>;
+
+export type Create<%= pascalCase(name) %>Input = Omit<<%= pascalCase(name) %>, 'id' | 'createdAt' | 'updatedAt'>;
+export type Update<%= pascalCase(name) %>Input = Partial<Create<%= pascalCase(name) %>Input>;
+
+export interface <%= pascalCase(name) %>QueryParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  sortBy?: keyof <%= pascalCase(name) %>;
+  sortOrder?: 'asc' | 'desc';
+}
+
+export type <%= pascalCase(name) %>Status = 'active' | 'inactive' | 'pending' | 'archived';

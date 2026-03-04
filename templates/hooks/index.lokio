@@ -1,0 +1,64 @@
+'use client';
+
+import { useState, useEffect, useCallback, useRef } from 'react';
+
+interface Use<%= pascalCase(name) %>Options {
+  enabled?: boolean;
+  // TODO: add options
+}
+
+interface Use<%= pascalCase(name) %>Return {
+  data: <%= pascalCase(name) %>Data | null;
+  loading: boolean;
+  error: Error | null;
+  refetch: () => Promise<void>;
+  reset: () => void;
+}
+
+interface <%= pascalCase(name) %>Data {
+  // TODO: define return data shape
+}
+
+export function use<%= pascalCase(name) %>(
+  options: Use<%= pascalCase(name) %>Options = {},
+): Use<%= pascalCase(name) %>Return {
+  const { enabled = true } = options;
+
+  const [data, setData] = useState<<%= pascalCase(name) %>Data | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const execute = useCallback(async () => {
+    if (!enabled) return;
+    abortRef.current?.abort();
+    abortRef.current = new AbortController();
+    setLoading(true);
+    setError(null);
+
+    try {
+      // TODO: implement <%= name %> logic
+      // const result = await someApi({ signal: abortRef.current.signal });
+      // setData(result);
+    } catch (err) {
+      if ((err as Error).name !== 'AbortError') {
+        setError(err instanceof Error ? err : new Error(String(err)));
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [enabled]);
+
+  const reset = useCallback(() => {
+    setData(null);
+    setError(null);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    execute();
+    return () => abortRef.current?.abort();
+  }, [execute]);
+
+  return { data, loading, error, refetch: execute, reset };
+}

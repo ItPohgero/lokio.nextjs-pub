@@ -1,0 +1,270 @@
+templates:
+  # ── API Integration ─────────────────────────────────────────────
+  - name: Api
+    description: Generate API integration [fetch client, React Query hook, types]
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Resource name (e.g. user, product, order)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+          - shared
+      - name: func
+        type: string
+        required: true
+        prompt: Operation name (e.g. list, detail, create, update, delete)
+      - name: method
+        type: options
+        required: false
+        prompt: HTTP method
+        default: GET
+        options:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+    files:
+      - path: api/client.lokio
+        output: src/<%= feature %>/api/<%= kebabCase(name) %>.client.ts
+      - path: api/query.lokio
+        output: src/<%= feature %>/api/<%= kebabCase(name) %>.query.ts
+      - path: api/types.lokio
+        output: src/<%= feature %>/api/<%= kebabCase(name) %>.types.ts
+
+  # ── Component ────────────────────────────────────────────────────
+  - name: Component
+    description: Generate React component [component, stories, test]
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Component name (e.g. Button, UserCard, DataTable)
+      - name: category
+        type: options
+        required: false
+        prompt: Component category
+        default: common
+        options:
+          - common
+          - ui
+          - layout
+          - forms
+          - modals
+          - feature
+    files:
+      - path: component/index.lokio
+        output: src/components/<%= category %>/<%= pascalCase(name) %>/<%= pascalCase(name) %>.tsx
+      - path: component/stories.lokio
+        output: src/components/<%= category %>/<%= pascalCase(name) %>/<%= pascalCase(name) %>.stories.tsx
+      - path: component/test.lokio
+        output: src/components/<%= category %>/<%= pascalCase(name) %>/<%= pascalCase(name) %>.test.tsx
+
+  # ── Custom Hook ──────────────────────────────────────────────────
+  - name: Hooks
+    description: Generate custom React hook
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Hook name without "use" prefix (e.g. WindowSize, IntersectionObserver)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this hook belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+          - shared
+    files:
+      - path: hooks/index.lokio
+        output: src/<%= feature %>/hooks/use<%= pascalCase(name) %>.ts
+
+  # ── Page ─────────────────────────────────────────────────────────
+  - name: Page
+    description: Generate Next.js page [page, loading, error]
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Page name (e.g. Dashboard, UserList, OrderDetail)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this page belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+    files:
+      - path: page/index.lokio
+        output: src/app/<%= feature %>/<%= kebabCase(name) %>/page.tsx
+      - path: page/loading.lokio
+        output: src/app/<%= feature %>/<%= kebabCase(name) %>/loading.tsx
+      - path: page/error.lokio
+        output: src/app/<%= feature %>/<%= kebabCase(name) %>/error.tsx
+
+  # ── Store ────────────────────────────────────────────────────────
+  - name: Store
+    description: Generate Zustand store with devtools and immer
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Store name (e.g. Cart, UserSession, Notification)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this store belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+          - shared
+    files:
+      - path: store/index.lokio
+        output: src/<%= feature %>/store/<%= camelCase(name) %>.store.ts
+
+  # ── Context ──────────────────────────────────────────────────────
+  - name: Context
+    description: Generate React Context with Provider and custom hook
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Context name (e.g. Theme, Auth, Locale)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this context belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+          - shared
+    files:
+      - path: context/index.lokio
+        output: src/<%= feature %>/context/<%= pascalCase(name) %>Context.tsx
+
+  # ── Form ─────────────────────────────────────────────────────────
+  - name: Form
+    description: Generate React Hook Form with Zod schema [form, schema]
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Form name / resource (e.g. User, Product, LoginCredential)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this form belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+          - shared
+      - name: func
+        type: options
+        required: false
+        prompt: Form action
+        default: create
+        options:
+          - create
+          - update
+          - filter
+          - search
+    files:
+      - path: form/schema.lokio
+        output: src/<%= feature %>/forms/<%= camelCase(func) %><%= pascalCase(name) %>.schema.ts
+      - path: form/index.lokio
+        output: src/<%= feature %>/forms/<%= camelCase(func) %><%= pascalCase(name) %>.form.tsx
+
+  # ── Type ─────────────────────────────────────────────────────────
+  - name: Type
+    description: Generate TypeScript type definitions for a resource
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Type name / resource (e.g. User, Order, Notification)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this type belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+          - shared
+    files:
+      - path: type/index.lokio
+        output: src/<%= feature %>/types/<%= kebabCase(name) %>.types.ts
+
+  # ── Constant ─────────────────────────────────────────────────────
+  - name: Constant
+    description: Generate constants file [routes, query keys, labels, messages]
+    parameters:
+      - name: name
+        type: string
+        required: true
+        prompt: Resource name (e.g. User, Product, Order)
+      - name: feature
+        type: options
+        required: true
+        prompt: Which feature does this belong to?
+        options:
+          - auth
+          - sso
+          - invitation
+          - payment
+          - learn
+          - notification
+          - analytics
+          - admin
+          - shared
+    files:
+      - path: constant/index.lokio
+        output: src/<%= feature %>/constants/<%= kebabCase(name) %>.constants.ts

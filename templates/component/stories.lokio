@@ -1,0 +1,30 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { <%= pascalCase(name) %> } from './<%= pascalCase(name) %>';
+
+const meta = {
+  title: '<%= titleCase(category) %>/<%= pascalCase(name) %>',
+  component: <%= pascalCase(name) %>,
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'centered',
+  },
+  argTypes: {
+    className: { control: 'text' },
+  },
+} satisfies Meta<typeof <%= pascalCase(name) %>>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  args: {
+    children: '<%= pascalCase(name) %> content',
+  },
+};
+
+export const WithCustomClass: Story = {
+  args: {
+    children: 'Custom styled',
+    className: 'bg-muted rounded-lg p-4',
+  },
+};

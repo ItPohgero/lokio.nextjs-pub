@@ -1,0 +1,28 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: '<%= titleCase(name) %>',
+  description: '<%= titleCase(name) %> page',
+};
+
+interface <%= pascalCase(name) %>PageProps {
+  params: Promise<{ [key: string]: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+export default async function <%= pascalCase(name) %>Page({
+  params,
+  searchParams,
+}: <%= pascalCase(name) %>PageProps) {
+  // TODO: fetch server-side data here
+  // const data = await fetch<%= pascalCase(name) %>Data();
+
+  return (
+    <main className="container mx-auto py-8">
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-2xl font-bold"><%= titleCase(name) %></h1>
+      </div>
+      {/* TODO: add page content */}
+    </main>
+  );
+}

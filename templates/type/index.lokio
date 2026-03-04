@@ -1,0 +1,50 @@
+// ============================================================
+// <%= titleCase(name) %> Types — Feature: <%= titleCase(feature) %>
+// ============================================================
+
+// ── Entity ────────────────────────────────────────────────────────
+export interface <%= pascalCase(name) %> {
+  id: string;
+  // TODO: add fields
+  status: <%= pascalCase(name) %>Status;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// ── Status ────────────────────────────────────────────────────────
+export type <%= pascalCase(name) %>Status = 'active' | 'inactive' | 'pending' | 'archived';
+
+// ── Pagination ────────────────────────────────────────────────────
+export interface Paginated<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export type <%= pascalCase(name) %>List = Paginated<<%= pascalCase(name) %>>;
+
+// ── Input Types ───────────────────────────────────────────────────
+export type Create<%= pascalCase(name) %>Input = Omit<<%= pascalCase(name) %>, 'id' | 'status' | 'createdAt' | 'updatedAt'>;
+export type Update<%= pascalCase(name) %>Input = Partial<Create<%= pascalCase(name) %>Input>;
+
+// ── Query Params ──────────────────────────────────────────────────
+export interface <%= pascalCase(name) %>QueryParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: <%= pascalCase(name) %>Status | 'all';
+  sortBy?: keyof <%= pascalCase(name) %>;
+  sortOrder?: 'asc' | 'desc';
+}
+
+// ── API Response ──────────────────────────────────────────────────
+export interface ApiResponse<T> {
+  data: T;
+  message?: string;
+  success: boolean;
+}
+
+export type <%= pascalCase(name) %>Response = ApiResponse<<%= pascalCase(name) %>>;
+export type <%= pascalCase(name) %>ListResponse = ApiResponse<<%= pascalCase(name) %>List>;

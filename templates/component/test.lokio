@@ -1,0 +1,29 @@
+import { createRef } from 'react';
+import { render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import { <%= pascalCase(name) %> } from './<%= pascalCase(name) %>';
+
+describe('<%= pascalCase(name) %>', () => {
+  it('renders children correctly', () => {
+    render(<<%= pascalCase(name) %>>Hello</<%= pascalCase(name) %>>);
+    expect(screen.getByText('Hello')).toBeInTheDocument();
+  });
+
+  it('applies custom className', () => {
+    const { container } = render(
+      <<%= pascalCase(name) %> className="test-class">Content</<%= pascalCase(name) %>>,
+    );
+    expect(container.firstChild).toHaveClass('test-class');
+  });
+
+  it('forwards ref correctly', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<<%= pascalCase(name) %> ref={ref}>Content</<%= pascalCase(name) %>>);
+    expect(ref.current).toBeInstanceOf(HTMLDivElement);
+  });
+
+  it('spreads additional props', () => {
+    render(<<%= pascalCase(name) %> data-testid="<%= kebabCase(name) %>">Content</<%= pascalCase(name) %>>);
+    expect(screen.getByTestId('<%= kebabCase(name) %>')).toBeInTheDocument();
+  });
+});

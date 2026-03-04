@@ -1,0 +1,43 @@
+'use client';
+
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  <%= camelCase(func) %><%= pascalCase(name) %>,
+  type <%= pascalCase(func) %><%= pascalCase(name) %>Request,
+  type <%= pascalCase(func) %><%= pascalCase(name) %>Response,
+} from './<%= kebabCase(name) %>.client';
+
+export const <%= constantCase(name) %>_KEYS = {
+  all: ['<%= camelCase(plural(name)) %>'] as const,
+  <%= camelCase(func) %>: (params?: unknown) =>
+    [...<%= constantCase(name) %>_KEYS.all, '<%= camelCase(func) %>', params] as const,
+} as const;
+<% if (method === 'GET') { %>
+export function use<%= pascalCase(func) %><%= pascalCase(name) %>(
+  params?: <%= pascalCase(func) %><%= pascalCase(name) %>Request,
+  options?: { enabled?: boolean },
+) {
+  return useQuery({
+    queryKey: <%= constantCase(name) %>_KEYS.<%= camelCase(func) %>(params),
+    queryFn: () => <%= camelCase(func) %><%= pascalCase(name) %>(params),
+    enabled: options?.enabled ?? true,
+  });
+}
+<% } else { %>
+export function use<%= pascalCase(func) %><%= pascalCase(name) %>() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (<% if (['PUT', 'PATCH'].includes(method)) { %>
+      { id, ...body }: { id: string } & <%= pascalCase(func) %><%= pascalCase(name) %>Request,
+    ) => <%= camelCase(func) %><%= pascalCase(name) %>(id, body)<% } else if (method === 'DELETE') { %>
+      id: string,
+    ) => <%= camelCase(func) %><%= pascalCase(name) %>(id)<% } else { %>
+      body: <%= pascalCase(func) %><%= pascalCase(name) %>Request,
+    ) => <%= camelCase(func) %><%= pascalCase(name) %>(body)<% } %>,
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: <%= constantCase(name) %>_KEYS.all });
+    },
+  });
+}
+<% } %>
